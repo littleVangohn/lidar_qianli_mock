@@ -251,7 +251,7 @@
     "simulation_generate_smoke": "PASS (1 static scene, 3 s)",
     "evaluation_smoke": "PASS (1 static + 1 dynamic sequence)",
     "project_tests": "NOT_RETAINED_BY_USER_REQUEST",
-    "ci": "install + demo smoke only; not yet executed on GitHub",
+    "ci": "GitHub Actions run 47038553201: Ubuntu demo failed at runtime (install/help passed); Windows cancelled by matrix fail-fast. Workflow updated locally with libgl1/libegl1/libgomp1/libgl1-mesa-dri and fail-fast=false; pending push.",
     "latency_comparison": {
       "harness": "verify_migration.py, ProcessPoolExecutor 2 workers, same machine, non-isolated load",
       "dynamic_windows": 18324,
