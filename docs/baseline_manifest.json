@@ -1,0 +1,326 @@
+{
+  "schema_version": 3,
+  "baseline_version": "V3.6.1",
+  "release_candidate": "rm-radar 1.0.0",
+  "generated_utc": "2026-12-03",
+  "status": {
+    "algorithm": "ALGORITHM_SIM_BASELINE",
+    "refactor": "REFACTOR_PASS",
+    "github": "GITHUB_RELEASE_BLOCKED"
+  },
+  "package": {
+    "name": "rm-radar",
+    "version": "1.0.0",
+    "python": ">=3.10,<3.13",
+    "entry_point": "rm-radar"
+  },
+  "config": {
+    "path": "configs/unified.yaml",
+    "bytes": 1761,
+    "sha256": "17fe3717844a6295758388e0ee8e5fc75a4d3922d30218aa80e72686d87de0f3",
+    "note": "唯一在线配置；静态/动态共用。重构等价验证使用本文件。"
+  },
+  "map": {
+    "path": "assets/rmuc2026_field.obj",
+    "bytes": 33110879,
+    "sha256": "421759aadeb4b6424625917bd6fa0f6679947736ea08875b6cab5786c0881e92",
+    "note": "本地资源，不随公开仓库分发。"
+  },
+  "source_sha256": {
+    "src/rm_radar/__init__.py": {
+      "bytes": 76,
+      "sha256": "c12b65dbc9b7de6f7da0d58b9476693d41f81b7ac972754cfbda5ee90ea6d7b0"
+    },
+    "src/rm_radar/__main__.py": {
+      "bytes": 30,
+      "sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279"
+    },
+    "src/rm_radar/cli.py": {
+      "bytes": 2554,
+      "sha256": "2251e9d484c86dd16e15c332c3fe2684a7c693c069eb5f48068909142e1a56ac"
+    },
+    "src/rm_radar/config.py": {
+      "bytes": 2054,
+      "sha256": "0df4e85543b0cfec6add489a95d9465aa7d797eb5f7215061bee34e6d29da1f9"
+    },
+    "src/rm_radar/contracts.py": {
+      "bytes": 3312,
+      "sha256": "bc3e5c0dffdf6021b8e6ce7e44f34d8c1b2021989326a6a983eaa3a2ff280eff"
+    },
+    "src/rm_radar/demo.py": {
+      "bytes": 1684,
+      "sha256": "6efab1663e821406d7433aabba13782e44a302bf493202af5c989bd67361f0f4"
+    },
+    "src/rm_radar/detection/__init__.py": {
+      "bytes": 53,
+      "sha256": "415c915baf9ef92e098a03b961bcdb844415c267eaca32ba85b90716b6bc6c53"
+    },
+    "src/rm_radar/detection/bev_density.py": {
+      "bytes": 654,
+      "sha256": "ea25963297dc0fa9dd6d21b47937599d1f934d485d0506d9678ef2ad207e90bf"
+    },
+    "src/rm_radar/detection/detector.py": {
+      "bytes": 2467,
+      "sha256": "fd94c677df9e486eaf7199415f01f7665c8edc3e91ccb47a7b5578e8c6c75888"
+    },
+    "src/rm_radar/detection/euclidean.py": {
+      "bytes": 2383,
+      "sha256": "7d981c31f3d1a78b9dbd2f005edef0c61ff531b0147eb05da0dd88e4afd9a4cf"
+    },
+    "src/rm_radar/detection/localization.py": {
+      "bytes": 1184,
+      "sha256": "20947727bf728cd3854d7be676cdda63ab0fa0ac2833eebf3dcf65428aeb0e16"
+    },
+    "src/rm_radar/detection/peak_split.py": {
+      "bytes": 3228,
+      "sha256": "515f354faf3af8baf28dff815b78e70aba02484ca5b65186029f026d65159539"
+    },
+    "src/rm_radar/io/__init__.py": {
+      "bytes": 53,
+      "sha256": "415c915baf9ef92e098a03b961bcdb844415c267eaca32ba85b90716b6bc6c53"
+    },
+    "src/rm_radar/io/serialization.py": {
+      "bytes": 451,
+      "sha256": "b68578de51c42a21e935808aad52c719339e37bb6c633b2b5df8ed9f170cf7c6"
+    },
+    "src/rm_radar/io/stream.py": {
+      "bytes": 1610,
+      "sha256": "dce6b257bdf9dbabf2b538cc04cdbdf5100e3028d4fd5e01a439d87e0aad53bf"
+    },
+    "src/rm_radar/pipeline.py": {
+      "bytes": 8110,
+      "sha256": "4b8fed10e98e2518de7c30bc4cbd298440bc9f4932b4c50e87ecbe00a5799527"
+    },
+    "src/rm_radar/preprocessing/__init__.py": {
+      "bytes": 53,
+      "sha256": "415c915baf9ef92e098a03b961bcdb844415c267eaca32ba85b90716b6bc6c53"
+    },
+    "src/rm_radar/preprocessing/background.py": {
+      "bytes": 1837,
+      "sha256": "b9cce71467b9fb320b716c93f923c04f404fd77f553e1a3328d449ea83f1ee61"
+    },
+    "src/rm_radar/preprocessing/incremental.py": {
+      "bytes": 7885,
+      "sha256": "7e3b5a59af6376b0bb011a3e7b1f692afbca2cc20f8f19d5ad688c5103eabc27"
+    },
+    "src/rm_radar/preprocessing/map_distance.py": {
+      "bytes": 1079,
+      "sha256": "43078989d8080a0d95e1feb661465e2fe0636e86eaaf297f639cafc5b318a5a6"
+    },
+    "src/rm_radar/preprocessing/validity.py": {
+      "bytes": 483,
+      "sha256": "a18cc1b47c16a888a9a954eed073c396df66de58fbc49586f359cfe7a498b0f7"
+    },
+    "src/rm_radar/tracking/__init__.py": {
+      "bytes": 53,
+      "sha256": "415c915baf9ef92e098a03b961bcdb844415c267eaca32ba85b90716b6bc6c53"
+    },
+    "src/rm_radar/tracking/association.py": {
+      "bytes": 1512,
+      "sha256": "0739a00f1ea6b7234e895688d6fecc3a2421839bfadb1d02b2b68c94a98ead42"
+    },
+    "src/rm_radar/tracking/kalman.py": {
+      "bytes": 1953,
+      "sha256": "45beb1eb4999d4fa06a33dcbbe83c3af3694e90cf97c8d16f92793a93ef66b0d"
+    },
+    "src/rm_radar/tracking/lifecycle.py": {
+      "bytes": 3772,
+      "sha256": "fdbf24c44e9f3b9e526717b5bed871b45d571602e81fa0e51c6bfbdd4861f4dd"
+    },
+    "src/rm_radar/tracking/state.py": {
+      "bytes": 710,
+      "sha256": "a41b3cccff06c993f608a0538bcdad8516b68f4558b4fe783854a5bb02478731"
+    },
+    "src/rm_radar/tracking/tracker.py": {
+      "bytes": 6423,
+      "sha256": "535dae036071c57a0048f085a7d62d752182241948e2127e63b1fdaf22b59a84"
+    },
+    "src/rm_radar/windowing/__init__.py": {
+      "bytes": 53,
+      "sha256": "415c915baf9ef92e098a03b961bcdb844415c267eaca32ba85b90716b6bc6c53"
+    },
+    "src/rm_radar/windowing/assembler.py": {
+      "bytes": 4771,
+      "sha256": "0646133a190601673581d83da86e058803d43f1d06c2fb4432246f81945f0f17"
+    },
+    "src/rm_radar/windowing/coordinates.py": {
+      "bytes": 863,
+      "sha256": "749ddc4e6954f8fc3af9d17ed9565397cd02623491be4822b1161b03ef30edd9"
+    },
+    "src/rm_radar/windowing/roi.py": {
+      "bytes": 445,
+      "sha256": "b41524ea5846b305c518dc1da17c5461a2469fcba4ba97aadeda7924e4e36f16"
+    },
+    "src/rm_radar/windowing/temporal.py": {
+      "bytes": 1562,
+      "sha256": "8068acc32258bf69a0ba58baa560748d60efefc43ddf621f4f411af1425975cf"
+    },
+    "simulation/__init__.py": {
+      "bytes": 65,
+      "sha256": "fde065b51333f9ab577195a88a9e0fb8a2d4cccec4c76325b6a8bd7e20302abb"
+    },
+    "simulation/generate.py": {
+      "bytes": 28190,
+      "sha256": "1078ff1c48a60c979ecfbe0cb9a15d848f06c2d994410cf1358b3b1613da125e"
+    },
+    "simulation/lidar.py": {
+      "bytes": 13390,
+      "sha256": "b29fecf3295417276ec6c4520df61d8553da6a7f04a5bc9adce6fe9a8adcebec"
+    },
+    "simulation/motion.py": {
+      "bytes": 6364,
+      "sha256": "6fb793e98149766c81b891c6e23d7147f023dfb87117f56ec84d5cf84f3a9088"
+    },
+    "simulation/render.py": {
+      "bytes": 25809,
+      "sha256": "7aada71083c9e3678b61be4feba815fad45a5404640dd4f46555ecd9bfdc9908"
+    },
+    "simulation/robot_visual.py": {
+      "bytes": 5105,
+      "sha256": "348f3987890356ae68e9215a5c59e514787940f68c260859aa404cc725ef44d2"
+    },
+    "simulation/scene.py": {
+      "bytes": 10848,
+      "sha256": "80e36e4b88520b540eab706e582a228acfaf7e778d535f062b4b80bc78efccfd"
+    },
+    "experiments/__init__.py": {
+      "bytes": 66,
+      "sha256": "76ba2df6988c9f8897cd7c5e3be6036d153ec6f0f9762205089810d05dcd008e"
+    },
+    "experiments/evaluate.py": {
+      "bytes": 19629,
+      "sha256": "240950853feed27ecb906e640a697c1e434406e3db4779d5f2e4c446169cab87"
+    },
+    "experiments/evaluation.py": {
+      "bytes": 5510,
+      "sha256": "a15b4d41c4a5ff66c39daebd6bc5d7ea9cfc299b3a2171ddd58d3b8705e35810"
+    },
+    "experiments/metrics.py": {
+      "bytes": 12632,
+      "sha256": "a9189016de3c534273b622e7db087647699450d607874271ab90f8317d94b231"
+    },
+    "pyproject.toml": {
+      "bytes": 824,
+      "sha256": "04f9ca834310dc9c1c691b5fa9edb27e9d48d199aeb5ca11e6388d915651c06b"
+    }
+  },
+  "equivalence": {
+    "status": "PASS",
+    "streams": 156,
+    "static_streams": 120,
+    "dynamic_streams": 36,
+    "windows": 20364,
+    "static_windows": 2040,
+    "dynamic_windows": 18324,
+    "hash_differences": 0,
+    "method": "SHA-256 over step() output, tracker internal tracks and incremental B0 flags per window; B0 process return values compared; timing/config-path keys excluded.",
+    "environment": {
+      "python": "3.10.11",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "open3d": "0.20.0",
+      "pyyaml": "6.0.3",
+      "trimesh": "5.2.1",
+      "mujoco": "3.17.0",
+      "mujoco_lidar": "0.3.5"
+    },
+    "evidence": {
+      "before_regression.jsonl": {
+        "bytes": 3191905,
+        "sha256": "b6744126022bf39d89e206ce07c439869bd5b97a1430ff1c0d4eae501675cbc8"
+      },
+      "after_regression.jsonl": {
+        "bytes": 3192756,
+        "sha256": "b114f1df5529fc27fbe77c51ff80410cf17a697bcbd1b9aafbb26967149addf6"
+      },
+      "verify_migration.py": {
+        "bytes": 3082,
+        "sha256": "54bde701e7e1103bceff3a030e4fa5cd7edb9f16f41a292a34d59abbe4dc53b8"
+      }
+    },
+    "evidence_location": "D:\\lidar_archive\\restructure_20261203_113259\\ (外部归档)"
+  },
+  "verification": {
+    "editable_install": "PASS",
+    "wheel_build": "PASS (32.4 KB; contains rm_radar/resources/unified.yaml)",
+    "pip_check": "PASS",
+    "cli_help": "PASS",
+    "demo": "PASS (17 frames)",
+    "cli_real_stream": "PASS (2 windows, incremental B0, b0_cache_equal=true)",
+    "simulation_assets": "PASS (22 models, 286 candidate positions)",
+    "simulation_generate_smoke": "PASS (1 static scene, 3 s)",
+    "evaluation_smoke": "PASS (1 static + 1 dynamic sequence)",
+    "project_tests": "NOT_RETAINED_BY_USER_REQUEST",
+    "ci": "install + demo smoke only; not yet executed on GitHub",
+    "latency_comparison": {
+      "harness": "verify_migration.py, ProcessPoolExecutor 2 workers, same machine, non-isolated load",
+      "dynamic_windows": 18324,
+      "before": {
+        "p50_ms": 25.53,
+        "p95_ms": 39.89,
+        "p99_ms": 47.0,
+        "max_ms": 127.46,
+        "over_50ms": 104
+      },
+      "after": {
+        "p50_ms": 22.48,
+        "p95_ms": 37.19,
+        "p99_ms": 45.84,
+        "max_ms": 129.18,
+        "over_50ms": 103
+      },
+      "note": "相对检查，不是历史干净基准；新实现未出现退化。历史 clean 13.55/14.95 ms 仍是有记录的正式数值，本轮未重建专用基准脚本。"
+    }
+  },
+  "quality": {
+    "dynamic_p95_ms": 13.55,
+    "dynamic_p99_ms": 14.95,
+    "dynamic_precision": 0.99295,
+    "dynamic_recall": 0.9821,
+    "dynamic_idf1": 0.97807,
+    "dynamic_track_recall": 0.97336,
+    "dynamic_ghost": 0.01404,
+    "dynamic_idsw_per_100_track_min": 3.629,
+    "dynamic_xyz_p95_m": 0.241,
+    "static_exact_1_8": 0.9348,
+    "static_exact_9_14": 0.8676,
+    "note": "历史仿真值，重构未改算法；静态 1-8 未达 95%。"
+  },
+  "data": {
+    "final_static": "artifacts/rm2027_radar_pose/final_static_v2 (120 scenes)",
+    "final_dynamic": "artifacts/rm2027_radar_pose/final_dynamic_v2 (36 sequences)",
+    "raw_recordings": "data/recordings/live_20261119_173148 (private, not redistributable)",
+    "manifest": "每场景/序列的 dataset_manifest.json 记录 seed、模型、GT 侧车和流路径"
+  },
+  "historical_manifests": [
+    "docs/archive/baseline_manifest_v361.json",
+    "docs/archive/rm2027_radar_pose_manifest.json",
+    "docs/archive/RM2027雷达感知算法预研报告_20261201.md",
+    "docs/archive/感知算法预研报告_V3.6.1.md"
+  ],
+  "reproduction": [
+    "rm-radar demo --out artifacts/demo",
+    "rm-radar run --config configs/unified.yaml --stream <stream.npz> --out <result.json> --incremental-b0",
+    "python -m experiments.evaluate --suite final --static artifacts/rm2027_radar_pose/final_static_v2 --dynamic artifacts/rm2027_radar_pose/final_dynamic_v2 --out artifacts/reproduce_incremental --workers 2 --incremental-b0"
+  ],
+  "github_blockers": [
+    "项目许可证未选择，不能授予再分发许可。",
+    "场地 OBJ 来源为本地交接目录，未找到再分发许可。",
+    "机器人模型来源许可不统一，含 AGPL-3.0 和未声明许可的上游仓库。",
+    "实采相机/LiDAR 数据未脱敏、未确认再分发许可。",
+    "按用户要求未保留项目测试；CI 仅覆盖安装与 demo smoke。",
+    "尚未核对远程仓库历史；上传前必须 fetch 并确认能否快进。"
+  ],
+  "limitations": [
+    "静态 ExactCount@1-8 为 93.48%，低于 95% 门槛。",
+    "真实 Avia 采集链路、长期有界缓存和实机实时队列未验证。",
+    "增量缓存随整条流长度增长，不是环形缓冲。",
+    "13.55 ms / 14.95 ms 是 PC 离线墙钟，不含采集、网络和真实驱动。"
+  ],
+  "simulation_config": {
+    "path": "configs/simulation/sensor_avia.yaml",
+    "bytes": 2526,
+    "sha256": "8f09f72991fb8ba7caab6e15177800b5e107d0468e8bbc1f0d6c05c156fa4110",
+    "note": "Avia 代理位姿；非实场标定。"
+  }
+}

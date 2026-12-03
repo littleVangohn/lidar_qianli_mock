@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "baseline_version": "RM2027_RADAR_POSE_V2",
+  "status": "FAIL",
+  "created_utc": "2026-11-30T17:21:38.896857+00:00",
+  "pose": {
+    "sensor_pos_world": [
+      -14.976,
+      1.6243435,
+      3.6
+    ],
+    "target_world": [
+      0.0,
+      1.6243435,
+      0.5
+    ],
+    "pitch_deg": 11.66,
+    "status": "RULE_ANCHORED_RM2027_PROXY",
+    "platform_m": {
+      "x": [
+        -16.036,
+        -14.876
+      ],
+      "y": [
+        -0.0756565,
+        3.3243435
+      ],
+      "top_z": 2.4,
+      "railing_m": 1.1
+    },
+    "sensor_height_m": 3.6
+  },
+  "rules": {
+    "field_m": {
+      "length": 28,
+      "width": 15
+    },
+    "platform_m": {
+      "long": 3.4,
+      "deep": 1.16,
+      "top_z": 2.4,
+      "railing": 1.1
+    },
+    "sensor_end": {
+      "bracket_recommended_m": 1.2,
+      "total_height_max_m": 1.5
+    },
+    "sources": [
+      "比赛规则 4.2.5、图 4-18/4-19（p42-43）",
+      "制作规范 2.4.6、表 2-14、S101/S103（p41-42）",
+      "Livox Avia 70.4x77.2 deg, 240k pts/s"
+    ]
+  },
+  "b0": {
+    "preprocessing/pipeline.py": "872c642e7510c4da0de9b19bf4cbc01f3b4f76850468dcf02bd7a04a293ed2fc",
+    "preprocessing/config.yaml": "8a8f2804c6c5b0d7edfb1b9eb13f75dd93819c74832c08ddd411058675197f4e",
+    "assets/rmuc2026_field.obj": "421759aadeb4b6424625917bd6fa0f6679947736ea08875b6cab5786c0881e92"
+  },
+  "datasets": {
+    "dev_static_v2/dataset_manifest.json": "3c5cb7dcb0e1be12218e29ff3d8235804025ecdd2e915463d710f9777712021f",
+    "dev_dynamic_v2/dataset_manifest.json": "e010d5ca7dd35a651da9f279524e244e8dd83aaea66c20264ff2e6caaa0b5109",
+    "final_static_v2/dataset_manifest.json": "87bf641f2c362713ce6432b2b24795be11f450cfe6405968a7a0094212682500",
+    "final_dynamic_v2/dataset_manifest.json": "c31458985168f40743d73420352689ab77e7fd9efd0a07ee81dc06b603d27eb7"
+  },
+  "final_static": {
+    "aggregate_sha256": "0e536f6a4f5407bcc0b77baf0cd449c797e4b43b3321ecf8889d83497b04be43",
+    "exact_obs_1_8": "0.9347826086956522",
+    "exact_obs_9_14": "0.8676470588235294",
+    "precision": "0.9917948717948718",
+    "recall_obs": "0.9897645854657113",
+    "serial_p95_ms": "44.499125017318875",
+    "serial_p99_ms": "253.5108640024555",
+    "b0_p95_ms": "26.904419994389166",
+    "status": "FAIL_EXACT_1_8_BELOW_95"
+  },
+  "final_dynamic": {
+    "aggregate_sha256": "435ed8daf8e529c38acb79a1b6872d0de6c5da8dd4982a6c7918896a5d05dc0d",
+    "idf1": "0.978067234939182",
+    "track_recall": "0.973361399433839",
+    "ghost": "0.014036337727110795",
+    "idsw_per_100min": "3.6292371343543577",
+    "exposure_track_min": "137.77000000000004",
+    "det_precision": "0.9929523259729639",
+    "det_recall_viewable": "0.9821041860022369",
+    "xyz_p95_m": "0.24100330122322272",
+    "cpu_p95_ms": "83.09606998809613",
+    "serial_p95_ms": "218.7644100034958",
+    "serial_p99_ms": "352.94160498538906",
+    "b0_p95_ms": "145.53172500018263",
+    "update_hz": "20.12",
+    "status": "FAIL_SERIAL_P95_ABOVE_50MS"
+  },
+  "report": {
+    "path": "docs/感知算法预研报告_RM2027雷达站位姿复验.md",
+    "bytes": 18964,
+    "sha256": "a17917b8baafb55d8fd8cc003d4b7e0dc7a3055a0adaec0c786c2baa34c75e52"
+  },
+  "files": {
+    "multimodal/lidar_only/v361/generate.py": {
+      "path": "multimodal/lidar_only/v361/generate.py",
+      "bytes": 43429,
+      "sha256": "04bd411c4e8dd27825c4f5fd2933587da2b7bc9c6a636e0f8814a0df41f47d2f"
+    },
+    "multimodal/lidar_only/v361/evaluate.py": {
+      "path": "multimodal/lidar_only/v361/evaluate.py",
+      "bytes": 17215,
+      "sha256": "fb518170297f7ffe0d6390a49c1727e08ce08a4c0940c573a6a8e64096c1a43e"
+    },
+    "multimodal/lidar_only/v361/ablate.py": {
+      "path": "multimodal/lidar_only/v361/ablate.py",
+      "bytes": 20366,
+      "sha256": "5a9300add6be417af443da746e908016f88102f90eff69498b19d3382cf5b5a0"
+    },
+    "multimodal/lidar_only/v361/pipeline.py": {
+      "path": "multimodal/lidar_only/v361/pipeline.py",
+      "bytes": 7973,
+      "sha256": "e200925f15aa1e95d68ab08de5ff36df8f01aec96196fcac391bafa90fbcecbf"
+    },
+    "multimodal/lidar_only/v361/windows.py": {
+      "path": "multimodal/lidar_only/v361/windows.py",
+      "bytes": 5466,
+      "sha256": "23a71f3204716a86ae7c1534db9d704e994f1eefb090d0ad9350e17780445e28"
+    },
+    "multimodal/lidar_only/v361/video.py": {
+      "path": "multimodal/lidar_only/v361/video.py",
+      "bytes": 25843,
+      "sha256": "e1e8124e4e649cc711f684d69d17a027f7c807b15eb9bbdff90cc979c03bfcff"
+    },
+    "multimodal/lidar_only/v361/radar_geometry_audit.py": {
+      "path": "multimodal/lidar_only/v361/radar_geometry_audit.py",
+      "bytes": 2920,
+      "sha256": "1043fc9d87ce952588e1e10ba84dfed72cec0f97c4574e6d08986ca8c033f66f"
+    },
+    "multimodal/lidar_only/v361/radar_view_diagram.py": {
+      "path": "multimodal/lidar_only/v361/radar_view_diagram.py",
+      "bytes": 13289,
+      "sha256": "f38c94deefe11f7e7d98c504b952a397ef26d6005df2ccfea6a901c34744c6cb"
+    },
+    "multimodal/lidar_only/v361/radar_pointcloud_figure.py": {
+      "path": "multimodal/lidar_only/v361/radar_pointcloud_figure.py",
+      "bytes": 10096,
+      "sha256": "1a93b4ed23b94dddfde81cf5d165d8200b226717840e18f4879a6a132a95ef23"
+    },
+    "multimodal/lidar_only/v361/freeze_rm2027_pose.py": {
+      "path": "multimodal/lidar_only/v361/freeze_rm2027_pose.py",
+      "bytes": 7662,
+      "sha256": "59a65721110eaa222ea7021b2fcecc266f48529ac9be943eb9c183ace2459dfc"
+    },
+    "multimodal/lidar_only/configs/unified.yaml": {
+      "path": "multimodal/lidar_only/configs/unified.yaml",
+      "bytes": 1869,
+      "sha256": "b72d758e0276132a480a56057170a04efcb99420e6e1300909c792db47a24bcd"
+    },
+    "assets/simulation/configs/sensor_avia.yaml": {
+      "path": "assets/simulation/configs/sensor_avia.yaml",
+      "bytes": 2526,
+      "sha256": "8f09f72991fb8ba7caab6e15177800b5e107d0468e8bbc1f0d6c05c156fa4110"
+    },
+    "multimodal/lidar_only/simulation/scenes/lidar_only_scene_v361.xml": {
+      "path": "multimodal/lidar_only/simulation/scenes/lidar_only_scene_v361.xml",
+      "bytes": 4404,
+      "sha256": "e368903439eb904a82d7a7a67d41a1c4c9237b3beaacc52cddc3407bbdd09654"
+    },
+    "multimodal/lidar_only/simulation/scenes/lidar_only_scene_v361_video.xml": {
+      "path": "multimodal/lidar_only/simulation/scenes/lidar_only_scene_v361_video.xml",
+      "bytes": 6655,
+      "sha256": "c710d3543ae90ac4e4523c4115e2b3f37b30d0825c18a5bfb94ff6e97da0b325"
+    },
+    "preprocessing/pipeline.py": {
+      "path": "preprocessing/pipeline.py",
+      "bytes": 4476,
+      "sha256": "872c642e7510c4da0de9b19bf4cbc01f3b4f76850468dcf02bd7a04a293ed2fc"
+    },
+    "preprocessing/config.yaml": {
+      "path": "preprocessing/config.yaml",
+      "bytes": 269,
+      "sha256": "8a8f2804c6c5b0d7edfb1b9eb13f75dd93819c74832c08ddd411058675197f4e"
+    },
+    "assets/rmuc2026_field.obj": {
+      "path": "assets/rmuc2026_field.obj",
+      "bytes": 33110879,
+      "sha256": "421759aadeb4b6424625917bd6fa0f6679947736ea08875b6cab5786c0881e92"
+    },
+    "artifacts/rm2027_radar_pose/dev_static_v2/dataset_manifest.json": {
+      "path": "artifacts/rm2027_radar_pose/dev_static_v2/dataset_manifest.json",
+      "bytes": 535767,
+      "sha256": "3c5cb7dcb0e1be12218e29ff3d8235804025ecdd2e915463d710f9777712021f"
+    },
+    "artifacts/rm2027_radar_pose/dev_dynamic_v2/dataset_manifest.json": {
+      "path": "artifacts/rm2027_radar_pose/dev_dynamic_v2/dataset_manifest.json",
+      "bytes": 114937,
+      "sha256": "e010d5ca7dd35a651da9f279524e244e8dd83aaea66c20264ff2e6caaa0b5109"
+    },
+    "artifacts/rm2027_radar_pose/final_static_v2/dataset_manifest.json": {
+      "path": "artifacts/rm2027_radar_pose/final_static_v2/dataset_manifest.json",
+      "bytes": 803344,
+      "sha256": "87bf641f2c362713ce6432b2b24795be11f450cfe6405968a7a0094212682500"
+    },
+    "artifacts/rm2027_radar_pose/final_dynamic_v2/dataset_manifest.json": {
+      "path": "artifacts/rm2027_radar_pose/final_dynamic_v2/dataset_manifest.json",
+      "bytes": 172550,
+      "sha256": "c31458985168f40743d73420352689ab77e7fd9efd0a07ee81dc06b603d27eb7"
+    },
+    "artifacts/rm2027_radar_pose/final_static_results_v2d/static_aggregate.csv": {
+      "path": "artifacts/rm2027_radar_pose/final_static_results_v2d/static_aggregate.csv",
+      "bytes": 877,
+      "sha256": "0e536f6a4f5407bcc0b77baf0cd449c797e4b43b3321ecf8889d83497b04be43"
+    },
+    "artifacts/rm2027_radar_pose/final_static_results_v2d/static_rows.json": {
+      "path": "artifacts/rm2027_radar_pose/final_static_results_v2d/static_rows.json",
+      "bytes": 152427,
+      "sha256": "92e7eca7bb1fd1ff26d6e883f94dbf9c09f2014205b662caa580ac7db9f5c49c"
+    },
+    "artifacts/rm2027_radar_pose/final_dynamic_results_v2/dynamic_aggregate.csv": {
+      "path": "artifacts/rm2027_radar_pose/final_dynamic_results_v2/dynamic_aggregate.csv",
+      "bytes": 972,
+      "sha256": "435ed8daf8e529c38acb79a1b6872d0de6c5da8dd4982a6c7918896a5d05dc0d"
+    },
+    "artifacts/rm2027_radar_pose/final_dynamic_results_v2/dynamic_rows.json": {
+      "path": "artifacts/rm2027_radar_pose/final_dynamic_results_v2/dynamic_rows.json",
+      "bytes": 577384,
+      "sha256": "59f7cb133de9834a2082e1c74c61a99a86e578e3d6babd2cc2f9be56710e0bd6"
+    },
+    "artifacts/rm2027_radar_pose/geometry_audit.json": {
+      "path": "artifacts/rm2027_radar_pose/geometry_audit.json",
+      "bytes": 1599,
+      "sha256": "a16ca4aa81a926e7c7d2125c6150dbb5d8e9b91ab1614fdd997d4b7a8c800bd7"
+    },
+    "artifacts/rm2027_radar_pose/reproduction.md": {
+      "path": "artifacts/rm2027_radar_pose/reproduction.md",
+      "bytes": 5967,
+      "sha256": "4b0920791b6b1c105fe72224d1f617a775bc4769011175bd024e4b1639e81c11"
+    },
+    "artifacts/rm2027_radar_pose/radar_view/radar_view_official.png": {
+      "path": "artifacts/rm2027_radar_pose/radar_view/radar_view_official.png",
+      "bytes": 421075,
+      "sha256": "f48296ae5e0cee504fc0280fe296ba5be7631a312da1759b53bb3a9b95f3fcb0"
+    },
+    "artifacts/rm2027_radar_pose/radar_view/radar_pointcloud_actual.png": {
+      "path": "artifacts/rm2027_radar_pose/radar_view/radar_pointcloud_actual.png",
+      "bytes": 2929414,
+      "sha256": "68a820b24d3819e0f4abb970f67f4ae68d4bdd4c2b7fc7f5887da960aaa2748b"
+    },
+    "artifacts/rm2027_radar_pose/radar_view/view_metrics.json": {
+      "path": "artifacts/rm2027_radar_pose/radar_view/view_metrics.json",
+      "bytes": 821,
+      "sha256": "2e9169d18dbd9236136ae5e64eb88e6500ebc28b759911a79eeab16c166dd2d8"
+    },
+    "artifacts/rm2027_radar_pose/radar_view/pointcloud_metrics.json": {
+      "path": "artifacts/rm2027_radar_pose/radar_view/pointcloud_metrics.json",
+      "bytes": 1005,
+      "sha256": "4f46183fe06479088881f427df1e63ac85899910db74b05763dad0b93d396c79"
+    },
+    "artifacts/rm2027_radar_pose/dev_windows_v2/static_aggregate.csv": {
+      "path": "artifacts/rm2027_radar_pose/dev_windows_v2/static_aggregate.csv",
+      "bytes": 1998,
+      "sha256": "87438663620353bd242de8623ad536e4bdcfa8e9e8e1ed28730d5d7b2549b98b"
+    },
+    "artifacts/rm2027_radar_pose/videos/rm2027_pose_main.mp4": {
+      "path": "artifacts/rm2027_radar_pose/videos/rm2027_pose_main.mp4",
+      "bytes": 18185717,
+      "sha256": "07e2694c664218cd9a02c3d6bd800d10aa885d720f944d69ea8cc3e112c1bb96"
+    },
+    "artifacts/rm2027_radar_pose/videos/rm2027_pose_main.csv": {
+      "path": "artifacts/rm2027_radar_pose/videos/rm2027_pose_main.csv",
+      "bytes": 77675,
+      "sha256": "7aa2a64d00af600baa0e5353a49491a727190c817d0fae7b3a860fc090fbb116"
+    },
+    "artifacts/rm2027_radar_pose/videos/rm2027_pose_occlusion.mp4": {
+      "path": "artifacts/rm2027_radar_pose/videos/rm2027_pose_occlusion.mp4",
+      "bytes": 12177271,
+      "sha256": "32328c577341883baadf460b5b2931fa04718771d7b64b60be3b0a6a9c90b9ea"
+    },
+    "artifacts/rm2027_radar_pose/videos/rm2027_pose_occlusion.csv": {
+      "path": "artifacts/rm2027_radar_pose/videos/rm2027_pose_occlusion.csv",
+      "bytes": 36962,
+      "sha256": "d3607ad5c2c0555e35b8ca2e01f7e4af0ef087df03a7ceedb946a88d885b9f5b"
+    },
+    "artifacts/rm2027_radar_pose/videos/rm2027_pose_stop_start.mp4": {
+      "path": "artifacts/rm2027_radar_pose/videos/rm2027_pose_stop_start.mp4",
+      "bytes": 8981126,
+      "sha256": "8b38fad3be0ec441ee622a481d2da2709a90995e7ce590c5a98fda0d182043f3"
+    },
+    "artifacts/rm2027_radar_pose/videos/rm2027_pose_stop_start.csv": {
+      "path": "artifacts/rm2027_radar_pose/videos/rm2027_pose_stop_start.csv",
+      "bytes": 24531,
+      "sha256": "bcd95761fabac9924115c3b574a686603884e92eef95a9c1352d6e26cce45c18"
+    },
+    "artifacts/rm2027_radar_pose/videos/rm2027_pose_view_compare.mp4": {
+      "path": "artifacts/rm2027_radar_pose/videos/rm2027_pose_view_compare.mp4",
+      "bytes": 12219319,
+      "sha256": "3acd029270c40639ec94dcd40ecb516ef3dea6c041353c01fc67b4a01e693953"
+    },
+    "artifacts/rm2027_radar_pose/videos/rm2027_pose_view_compare.csv": {
+      "path": "artifacts/rm2027_radar_pose/videos/rm2027_pose_view_compare.csv",
+      "bytes": 52049,
+      "sha256": "20efc73f452b4c39859aa7c3ec95284825dce19197ed4e79491fb8eb86c5a955"
+    }
+  },
+  "limitations": [
+    "2026 mesh, not 2027 surveyed CAD",
+    "sensor pose within platform is a rules-allowed proxy, not measured",
+    "railing/protection cover approximate; no intensity/tag simulation",
+    "fixed mount; a pan/tilt is allowed by rules but not used for final data"
+  ]
+}

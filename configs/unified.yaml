@@ -1,0 +1,61 @@
+# V3.6.1 unified LiDAR-only online configuration.
+# One profile for static and dynamic scenes; no scene/data/GT-conditioned branch.
+schema: v361
+profile: v361_unified
+status: FROZEN_FOR_FINAL_V361
+window:
+  W_ms: 200          # selected by G1-T; this file is the only runtime source
+  S_ms: 50
+  pre_roll_ms: 300   # common causal history before the first scored time
+  reference: midpoint_of_window   # measurement time tag; output time is t_k
+m1:
+  roi: [-13.0, 13.0, -7.0, 7.0, -0.5, 3.5]
+  b0_profile: B0_P1_MAP2CM
+  b0_cache_policy: offline_equivalence_checked
+m2:
+  proposals: euclidean
+  eps_m: 0.50
+  min_points: 5
+  resolver: peak
+  size_trigger_xy_m: 1.10
+  size_trigger_min_points: 10
+  peak_cell_m: 0.20
+  peak_min_sep_m: 0.70
+  max_parts: 4
+  center: median
+  covariance: point_cloud_shape_proxy
+m3:
+  model: cv
+  association: maha         # maha | nll (dev selected)
+  process_noise: 0.02
+  measurement_noise: 0.2
+  gate_chi2_xyz: 7.815
+  confirm_hits: 2
+  confirm_min_time_s: 0.20
+  max_miss_time_s: 1.20
+  lost_time_s: 5.00
+  reacquire: true
+  reacquire_any_missed: false
+  reacquire_gate_m: 4.0
+  duplicate_gate_m: 0.40
+  merge_duplicates: false
+  suppress_birth_duplicates: true
+  use_obs_covariance: false
+  obs_cov_scale: 1.0
+  qcmm: false
+  overlap_update:
+    enabled: false
+    min_new_point_ratio: 0.10
+    max_r_inflation: 4.0
+  id_policy: monotonic_never_rewrite
+output:
+  fields: [timestamp, frame_id, n_detected, n_confirmed_observed,
+           n_confirmed_predicted, n_confirmed_total, detections, tracks]
+camera:
+  enabled: false
+  note: disabled in frozen simulation baseline
+
+b0:
+  field_mesh: ../assets/rmuc2026_field.obj
+  max_range_m: 100.0
+  map_distance_m: 0.02

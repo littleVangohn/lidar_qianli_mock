@@ -1,0 +1,64 @@
+<mujoco model="lidar_only_23">
+  <compiler angle="degree" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
+  <size nconmax="1200" njmax="1200" />
+  <visual><global offwidth="1280" offheight="960" /><headlight ambient="0.3 0.3 0.3" diffuse="0.75 0.75 0.75" /></visual>
+  <asset>
+    <mesh name="rmuc2026_field" file="../../assets/rmuc2026_field.obj" />
+    <hfield name="rmuc2026_drive" file="../../assets/simulation/assets_processed/rmuc2026_drive_height.png" size="14.875999 8.0249995 3.060980 0.05" />
+    <model name="m0" file="../../assets/robot_models/auto.xml" />
+    <model name="m1" file="../../assets/robot_models/balance.xml" />
+    <model name="m2" file="../../assets/robot_models/bevy_hero.xml" />
+    <model name="m3" file="../../assets/robot_models/bevy_vehicle.xml" />
+    <model name="m4" file="../../assets/robot_models/drone.xml" />
+    <model name="m5" file="../../assets/robot_models/engineer.xml" />
+    <model name="m6" file="../../assets/robot_models/fudan_wheelleg.xml" />
+    <model name="m7" file="../../assets/robot_models/hero.xml" />
+    <model name="m8" file="../../assets/robot_models/jeguzzi_ep.xml" />
+    <model name="m9" file="../../assets/robot_models/jeguzzi_s1.xml" />
+    <model name="m10" file="../../assets/robot_models/qkrt_sentry.xml" />
+    <model name="m11" file="../../assets/robot_models/rm26_wbr.xml" />
+    <model name="m12" file="../../assets/robot_models/rm27wheelleg.xml" />
+    <model name="m13" file="../../assets/robot_models/rmoss_rmua19_standard.xml" />
+    <model name="m14" file="../../assets/robot_models/rmua.xml" />
+    <model name="m15" file="../../assets/robot_models/rmuc2026_infantry.xml" />
+    <model name="m16" file="../../assets/robot_models/sentry.xml" />
+    <model name="m17" file="../../assets/robot_models/standard3.xml" />
+    <model name="m18" file="../../assets/robot_models/standard4.xml" />
+    <model name="m19" file="../../assets/robot_models/standard5.xml" />
+    <model name="m20" file="../../assets/robot_models/walker_12b.xml" />
+    <model name="m21" file="../../assets/robot_models/xinchihuang_box.xml" />
+    <model name="m22" file="../../assets/robot_models/zhuorui_sentry.xml" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="0 0 20" dir="0 0 -1" diffuse="0.95 0.92 0.86" castshadow="true" />
+    <geom name="field_visual" type="mesh" mesh="rmuc2026_field" contype="0" conaffinity="0" group="1" />
+    <include file="../../assets/simulation/scenes/generated_3v3/field_2026_collision.xml" />
+    <geom name="field_drive" type="hfield" hfield="rmuc2026_drive" pos="0 1.6243435 -0.199878" rgba="0 0 0 0" contype="2" conaffinity="2" friction="0.28 0.001 0.0001" group="4" />
+    <body name="sensor_rig" pos="-14.976000000 1.624343500 3.600000000" quat="0.994796645 0.000000000 0.101880490 0.000000000">
+      <site name="lidar_site" pos="0 0 0" size="0.02" />
+    </body>
+    <attach model="m0" prefix="r0_" />
+    <attach model="m1" prefix="r1_" />
+    <attach model="m2" prefix="r2_" />
+    <attach model="m3" prefix="r3_" />
+    <attach model="m4" prefix="r4_" />
+    <attach model="m5" prefix="r5_" />
+    <attach model="m6" prefix="r6_" />
+    <attach model="m7" prefix="r7_" />
+    <attach model="m8" prefix="r8_" />
+    <attach model="m9" prefix="r9_" />
+    <attach model="m10" prefix="r10_" />
+    <attach model="m12" prefix="r12_" />
+    <attach model="m13" prefix="r13_" />
+    <attach model="m14" prefix="r14_" />
+    <attach model="m15" prefix="r15_" />
+    <attach model="m16" prefix="r16_" />
+    <attach model="m17" prefix="r17_" />
+    <attach model="m18" prefix="r18_" />
+    <attach model="m19" prefix="r19_" />
+    <attach model="m20" prefix="r20_" />
+    <attach model="m21" prefix="r21_" />
+    <attach model="m22" prefix="r22_" />
+  </worldbody>
+</mujoco>

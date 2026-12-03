@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rm-radar"
+version = "1.0.0"
+description = "Frozen RM2027 LiDAR simulation perception baseline"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "numpy==2.2.6", "scipy==1.15.3", "PyYAML==6.0.3",
+  "open3d==0.20.0", "trimesh==5.2.1",
+]
+
+[project.optional-dependencies]
+sim = ["mujoco==3.17.0", "mujoco_lidar==0.3.5", "opencv-python==5.1.0.95"]
+
+[project.scripts]
+rm-radar = "rm_radar.cli:main"
+
+[tool.setuptools]
+packages = ["rm_radar", "rm_radar.preprocessing", "rm_radar.windowing", "rm_radar.detection", "rm_radar.tracking", "rm_radar.io", "rm_radar.resources"]
+package-dir = {"" = "src", "rm_radar.resources" = "configs"}
+
+[tool.setuptools.package-data]
+"rm_radar.resources" = ["unified.yaml"]

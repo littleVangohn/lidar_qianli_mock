@@ -1,0 +1,2 @@
+# Compatibility installation entry. pyproject.toml is authoritative.
+-e .[sim]

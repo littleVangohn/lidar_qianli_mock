@@ -1,0 +1,57 @@
+# Avia scan configuration for the preprocessing pre-study.
+backend: mujoco_lidar
+backend_version: 0.3.5
+ray_backend: cpu
+pattern: avia
+rays_per_batch: 24000
+windows_ms: [100, 200, 400]
+batches_per_window:
+  100: 1
+  200: 2
+  400: 4
+scan_rate_note: 200 ms windows default to 5 Hz; batches advance one shared LivoxGenerator sequence.
+sensor:
+  # Simple mast on the official 2.4 m radar platform; Avia is above the
+  # 1.1 m railing.  Exact Avia/trinocular mount pose is not specified by the
+  # rules, so this remains a demonstration pose.
+  pos_world: [-14.976, 1.6243435, 3.60]
+  target_world: [0.0, 1.6243435, 0.5]
+  frame_id: livox_frame
+  status: RULE_ANCHORED_RM2027_PROXY
+radar_platform:
+  official_dimensions_m: {long: 3.4, deep: 1.16, top_z: 2.4, railing: 1.1}
+  location: outside 2026 mesh negative-X outer bound, centered at y=1.6243435m
+  platform_center_xy: [-15.456, 1.6243435]
+  placement_note: Proxy anchored to 2026 OBJ outer bound; not surveyed 2027 CAD.
+  field_side_railing: APPROXIMATE_BARS_IN_RAY_SCENE
+  rail_geometry_note: 40mm bars at approximate intervals; dimensions not surveyed.
+  avia_dimensions_mm: [91.0, 61.2, 64.8]
+  avia_nonrepetitive_fov_deg: [70.4, 77.2]
+  avia_single_return_points_per_second: 240000
+  avia_spec_source: https://www.livoxtech.com/cn/avia/specs
+  housing_optical_origin_offset: UNKNOWN
+stereo_pair:
+  status: CALIBRATED_INTRINSICS_EXTRINSICS
+  cameras: [camera1, camera2]
+  baseline_from_extrinsics_m: 0.23012817041922232
+  baseline_measured_m: 0.23
+  source: camera1_intrinsics.yaml + camera2_intrinsics(1).yaml + calibration_summary.md
+  note: >-
+    Two calibrated cameras are integrated. The third camera is pending.
+    MuJoCo does not apply plumb_bob distortion; use OpenCV K/D for projection.
+    The photo appears roughly level while the extrinsics imply 16.5-21 deg
+    downward pitch; verify the mechanical mount before freezing.
+third_camera:
+  status: PENDING_USER_CALIBRATION
+  intrinsics: MISSING
+  extrinsics: MISSING
+  frame_id: livox_frame
+cutoff_dist_m: 100.0
+fields:
+  required: [x, y, z, valid_mask, timestamp_ns, ray_index]
+  optional_not_physically_simulated: [intensity, tag, line]
+  truth_separate: [hit_distance, hit_geom_id, hit_body_id, gt_instance_id, label]
+notes:
+  - No physical intensity/tag/line simulation; do not fill fabricated values.
+  - Per-ray time is a uniform within-window approximation, not measured Avia timing.
+  - Avia pattern data comes from mujoco_lidar.scan_gen.LivoxGenerator("avia") (960,000-ray table, 24,000 per batch).

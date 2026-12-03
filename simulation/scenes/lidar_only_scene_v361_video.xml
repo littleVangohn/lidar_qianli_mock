@@ -1,0 +1,78 @@
+<mujoco model="lidar_only_23">
+  <compiler angle="degree" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
+  <size nconmax="1200" njmax="1200" />
+  <visual><global offwidth="1920" offheight="1080" /><headlight ambient="0.3 0.3 0.3" diffuse="0.75 0.75 0.75" /></visual>
+  <asset>
+    <mesh name="rmuc2026_field" file="../../assets/rmuc2026_field.obj" />
+    <hfield name="rmuc2026_drive" file="../../assets/simulation/assets_processed/rmuc2026_drive_height.png" size="14.875999 8.0249995 3.060980 0.05" />
+    <model name="m0" file="../../assets/robot_models/auto.xml" />
+    <model name="m1" file="../../assets/robot_models/balance.xml" />
+    <model name="m2" file="../../assets/robot_models/bevy_hero.xml" />
+    <model name="m3" file="../../assets/robot_models/bevy_vehicle.xml" />
+    <model name="m4" file="../../assets/robot_models/drone.xml" />
+    <model name="m5" file="../../assets/robot_models/engineer.xml" />
+    <model name="m6" file="../../assets/robot_models/fudan_wheelleg.xml" />
+    <model name="m7" file="../../assets/robot_models/hero.xml" />
+    <model name="m8" file="../../assets/robot_models/jeguzzi_ep.xml" />
+    <model name="m9" file="../../assets/robot_models/jeguzzi_s1.xml" />
+    <model name="m10" file="../../assets/robot_models/qkrt_sentry.xml" />
+    <model name="m11" file="../../assets/robot_models/rm26_wbr.xml" />
+    <model name="m12" file="../../assets/robot_models/rm27wheelleg.xml" />
+    <model name="m13" file="../../assets/robot_models/rmoss_rmua19_standard.xml" />
+    <model name="m14" file="../../assets/robot_models/rmua.xml" />
+    <model name="m15" file="../../assets/robot_models/rmuc2026_infantry.xml" />
+    <model name="m16" file="../../assets/robot_models/sentry.xml" />
+    <model name="m17" file="../../assets/robot_models/standard3.xml" />
+    <model name="m18" file="../../assets/robot_models/standard4.xml" />
+    <model name="m19" file="../../assets/robot_models/standard5.xml" />
+    <model name="m20" file="../../assets/robot_models/walker_12b.xml" />
+    <model name="m21" file="../../assets/robot_models/xinchihuang_box.xml" />
+    <model name="m22" file="../../assets/robot_models/zhuorui_sentry.xml" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="0 0 20" dir="0 0 -1" diffuse="0.95 0.92 0.86" castshadow="true" />
+    <geom name="field_visual" type="mesh" mesh="rmuc2026_field" contype="0" conaffinity="0" group="1" />
+    <include file="../../assets/simulation/scenes/generated_3v3/field_2026_collision.xml" />
+    <geom name="field_drive" type="hfield" hfield="rmuc2026_drive" pos="0 1.6243435 -0.199878" rgba="0 0 0 0" contype="2" conaffinity="2" friction="0.28 0.001 0.0001" group="4" />
+    <camera name="v361_left" pos="-24.0 1.6 11.0" quat="0.5982172467640842 0.37700945037757183 -0.37700945037757183 -0.5982172467640842" fovy="62" />
+    <body name="sensor_rig" pos="-14.976000000 1.624343500 3.600000000" quat="0.994796645 0.000000000 0.101880490 0.000000000">
+      <site name="lidar_site" pos="0 0 0" size="0.02" />
+      <!-- Avia dimensional proxy; optical center relative to body is unknown. -->
+      <geom name="avia_size_proxy" type="box" pos="0 0 0" size="0.0455 0.0306 0.0324" rgba="0.08 0.12 0.14 1" contype="0" conaffinity="0" />
+    </body>
+    <!-- Rule-anchored visual proxy; actual platform registration is not surveyed. -->
+    <geom name="radar_platform_proxy" type="box" pos="-15.456 1.6243435 2.35" size="0.58 1.7 0.05" rgba="0.35 0.38 0.42 1" contype="0" conaffinity="0" />
+    <geom name="radar_mast_proxy" type="cylinder" pos="-14.976 1.6243435 3.0" size="0.035 0.6" rgba="0.7 0.7 0.7 1" contype="0" conaffinity="0" />
+    <replicate count="18" offset="0 0.2 0"><geom name="radar_front_post" type="box" pos="-14.876 -0.0756565 2.95" size="0.02 0.02 0.55" rgba="0.55 0.55 0.55 1" contype="0" conaffinity="0" /></replicate>
+    <replicate count="18" offset="0 0.2 0"><geom name="radar_back_post" type="box" pos="-16.036 -0.0756565 2.95" size="0.02 0.02 0.55" rgba="0.55 0.55 0.55 1" contype="0" conaffinity="0" /></replicate>
+    <replicate count="7" offset="0.193333333 0 0"><geom name="radar_side_a_post" type="box" pos="-16.036 -0.0756565 2.95" size="0.02 0.02 0.55" rgba="0.55 0.55 0.55 1" contype="0" conaffinity="0" /></replicate>
+    <replicate count="7" offset="0.193333333 0 0"><geom name="radar_side_b_post" type="box" pos="-16.036 3.3243435 2.95" size="0.02 0.02 0.55" rgba="0.55 0.55 0.55 1" contype="0" conaffinity="0" /></replicate>
+    <geom name="radar_front_top" type="box" pos="-14.876 1.6243435 3.48" size="0.02 1.7 0.02" rgba="0.55 0.55 0.55 1" contype="0" conaffinity="0" />
+    <geom name="radar_back_top" type="box" pos="-16.036 1.6243435 3.48" size="0.02 1.7 0.02" rgba="0.55 0.55 0.55 1" contype="0" conaffinity="0" />
+    <geom name="radar_side_a_top" type="box" pos="-15.456 -0.0756565 3.48" size="0.58 0.02 0.02" rgba="0.55 0.55 0.55 1" contype="0" conaffinity="0" />
+    <geom name="radar_side_b_top" type="box" pos="-15.456 3.3243435 3.48" size="0.58 0.02 0.02" rgba="0.55 0.55 0.55 1" contype="0" conaffinity="0" />
+    <attach model="m0" prefix="r0_" />
+    <attach model="m1" prefix="r1_" />
+    <attach model="m2" prefix="r2_" />
+    <attach model="m3" prefix="r3_" />
+    <attach model="m4" prefix="r4_" />
+    <attach model="m5" prefix="r5_" />
+    <attach model="m6" prefix="r6_" />
+    <attach model="m7" prefix="r7_" />
+    <attach model="m8" prefix="r8_" />
+    <attach model="m9" prefix="r9_" />
+    <attach model="m10" prefix="r10_" />
+    <attach model="m12" prefix="r12_" />
+    <attach model="m13" prefix="r13_" />
+    <attach model="m14" prefix="r14_" />
+    <attach model="m15" prefix="r15_" />
+    <attach model="m16" prefix="r16_" />
+    <attach model="m17" prefix="r17_" />
+    <attach model="m18" prefix="r18_" />
+    <attach model="m19" prefix="r19_" />
+    <attach model="m20" prefix="r20_" />
+    <attach model="m21" prefix="r21_" />
+    <attach model="m22" prefix="r22_" />
+  </worldbody>
+</mujoco>

@@ -1,0 +1,402 @@
+{
+  "schema_version": 2,
+  "baseline_version": "V3.6.1",
+  "status": "V361_UNIFIED_ENGINEERING_BASELINE_FAIL",
+  "freeze_time_utc": "2026-11-30T14:24:08Z",
+  "config": {
+    "path": "D:\\lidar\\multimodal\\lidar_only\\configs\\unified.yaml",
+    "bytes": 1869,
+    "sha256": "b72d758e0276132a480a56057170a04efcb99420e6e1300909c792db47a24bcd"
+  },
+  "window": {
+    "W_ms": 200,
+    "S_ms": 50,
+    "pre_roll_ms": 300,
+    "reference": "midpoint_of_window"
+  },
+  "m2": {
+    "proposals": "euclidean",
+    "eps_m": 0.5,
+    "min_points": 5,
+    "resolver": "peak",
+    "size_trigger_xy_m": 1.1,
+    "size_trigger_min_points": 10,
+    "peak_cell_m": 0.2,
+    "peak_min_sep_m": 0.7,
+    "max_parts": 4,
+    "conditional": {
+      "min_peak_support": 5,
+      "min_valley_contrast": 0.8,
+      "max_subcluster_extent_xy_m": 1.05,
+      "min_subcluster_z_m": 0.05
+    },
+    "center": "median",
+    "covariance": "point_cloud_shape_proxy"
+  },
+  "m3": {
+    "model": "cv",
+    "association": "maha",
+    "process_noise": 0.02,
+    "measurement_noise": 0.2,
+    "gate_chi2_xyz": 7.815,
+    "confirm_hits": 2,
+    "confirm_min_time_s": 0.2,
+    "max_miss_time_s": 1.2,
+    "lost_time_s": 5.0,
+    "reacquire": true,
+    "reacquire_any_missed": false,
+    "reacquire_gate_m": 4.0,
+    "duplicate_gate_m": 0.4,
+    "merge_duplicates": false,
+    "suppress_birth_duplicates": true,
+    "use_obs_covariance": false,
+    "obs_cov_scale": 1.0,
+    "qcmm": false,
+    "overlap_update": {
+      "enabled": false,
+      "min_new_point_ratio": 0.1,
+      "max_r_inflation": 4.0
+    },
+    "id_policy": "monotonic_never_rewrite"
+  },
+  "b0": {
+    "preprocessing/pipeline.py": "872c642e7510c4da0de9b19bf4cbc01f3b4f76850468dcf02bd7a04a293ed2fc",
+    "preprocessing/config.yaml": "8a8f2804c6c5b0d7edfb1b9eb13f75dd93819c74832c08ddd411058675197f4e",
+    "assets/rmuc2026_field.obj": "421759aadeb4b6424625917bd6fa0f6679947736ea08875b6cab5786c0881e92"
+  },
+  "production_sources": {
+    "multimodal/lidar_only/__init__.py": "a4a85b0e7f2621dd52ad612505a147f61b5e284982c9d545da0ee0166b6be58d",
+    "multimodal/lidar_only/camera/__init__.py": "d51532d85dcaf78fbd9060239ee071f1dcbfd168aadd1945ae3c99e04aef380f",
+    "multimodal/lidar_only/camera/appearance.py": "d767cab0c83bf82475da626835bb11cf817b502217ce62d555b3239630506627",
+    "multimodal/lidar_only/camera/projection.py": "629694ada9dcefebb8bd66d65759ca8cf71246817af4f1e1a41b9bf13d719247",
+    "multimodal/lidar_only/contracts.py": "bc3e5c0dffdf6021b8e6ce7e44f34d8c1b2021989326a6a983eaa3a2ff280eff",
+    "multimodal/lidar_only/detection/__init__.py": "80762090b2447d50501d2087f60976e033c234bfcb18880e4915c311f19de232",
+    "multimodal/lidar_only/detection/dense_resolver.py": "e36dea84dfe6708db4f1d1cca27348a18284b69eabae3d51af96a0eb6dad19b8",
+    "multimodal/lidar_only/detection/l1_cluster.py": "60bff2ebbf922b8cf92dd7a32802275ffc875dfe53b2505d62f719609fda30f3",
+    "multimodal/lidar_only/detection/proposals.py": "933fbabb4dea7de9847265a0a7c1ec767e49fe1ad3cdbe1850ee912afce3c1af",
+    "multimodal/lidar_only/localization/__init__.py": "d4bc435a80aab91bdfe4b688a19e4539bb74ebe98d6e737bd6b614f05dc883c0",
+    "multimodal/lidar_only/localization/geometry.py": "8151244e7331fc2a8f32777e7f1683153e5903a2bdb127fef9b69432b23a5989",
+    "multimodal/lidar_only/simulation/__init__.py": "7620beb358e841b96d2228f6487b282603613a59e00ea819645d0e1de788c674",
+    "multimodal/lidar_only/simulation/robot_visual.py": "6f88925634db56181ef8c0288cc38a1192357aa771b2ba8e465b41883fdbe82f",
+    "multimodal/lidar_only/tracking/__init__.py": "dda762b83864ea8550bdaa71a0a66bc1a6abfa25a5beb4b66eba6e1eb774849c",
+    "multimodal/lidar_only/tracking/v361.py": "d1e9c71ce23eec639c9a64345ca8835c05adc70842b73ebc335f88898536e813",
+    "multimodal/lidar_only/v361/__init__.py": "4a8db9072817f5c2721386c4fb21248c6a7b136f59661452532edbc24b19c4e5",
+    "multimodal/lidar_only/v361/ablate.py": "c72fcaf53130f48fb02f9e66233c8d24897eba7199dda0a6b8fd94cec17b9378",
+    "multimodal/lidar_only/v361/acceptance.py": "43b4563548fcfb0a61c9e350005bf9eb6b4aba34f991045c0800ed5ea28bfaf4",
+    "multimodal/lidar_only/v361/compact.py": "a25a43893c9d8dd1baab923ffa13eef02f74ec87389b1f0d670c64c0b30d5528",
+    "multimodal/lidar_only/v361/config.py": "446cfa8f973cab63ef228348d2d4174f2369e00f27d2a6681941699147e3906a",
+    "multimodal/lidar_only/v361/detect.py": "de5d440436aab0c0d8cca46df359fab07ae741b8ee0d85737f1575f729b5da95",
+    "multimodal/lidar_only/v361/evaluate.py": "98817be09ec78b454ef671b3de852af7256ca377faf58c9259075cfd33887349",
+    "multimodal/lidar_only/v361/freeze.py": "291fca10d03843c31c1ae40f72aa8281ad3445e3f7b54d76d2c703c52dcdbd37",
+    "multimodal/lidar_only/v361/generate.py": "396ccb16f7279230d708e1ec5b55351708d691a41ed6adbddb92fae5b1af35de",
+    "multimodal/lidar_only/v361/pipeline.py": "fa312442eb5e193ada2095b146a0504aa642abe20e2be95e6693521046f8e5ce",
+    "multimodal/lidar_only/v361/select_window.py": "afe66864aa80bbfd00f905256ecb5bcd1b09b05e4a88bd267372494e9a2edd5a",
+    "multimodal/lidar_only/v361/selftest.py": "07c998f7e204ff318fcd733a0b86143ed8010c0d9b3557f718978cb3582af108",
+    "multimodal/lidar_only/v361/tools.py": "0f0eec27b9790062e251ebbcb86e1797abe39983358015de1df3d34587fd5197",
+    "multimodal/lidar_only/v361/video.py": "824e131ad1220f10090d060dfbc4656e50b16cfb2e2782e68667647114ee75bf",
+    "multimodal/lidar_only/v361/video_artifacts.py": "26ff6c0ad1b6e3f070b90d828a011fa3f7a3986e9f771314ae6c72a1b0b6d786",
+    "multimodal/lidar_only/v361/video_select.py": "bfb6db94fb367b15e1cde3241ce15937ba075ea6a0012110d0e6631887481820",
+    "multimodal/lidar_only/v361/windows.py": "8daf87a83c7cda9886eb39e2dc0b426f5bf3467ec9c3904cfa56ad8930787d5e",
+    "preprocessing/pipeline.py": "872c642e7510c4da0de9b19bf4cbc01f3b4f76850468dcf02bd7a04a293ed2fc",
+    "preprocessing/config.yaml": "8a8f2804c6c5b0d7edfb1b9eb13f75dd93819c74832c08ddd411058675197f4e",
+    "assets/rmuc2026_field.obj": "421759aadeb4b6424625917bd6fa0f6679947736ea08875b6cab5786c0881e92"
+  },
+  "datasets": {
+    "final_static": {
+      "manifest": {
+        "path": "D:\\lidar_work\\v361\\data\\final_static\\dataset_manifest.json",
+        "bytes": 1618982,
+        "sha256": "66006b74ca5a2387d9162d4eb000b059144fa3b0582717dec0688f349bba0d53"
+      },
+      "count_ok": 200,
+      "scenes": 200,
+      "dense_9_22": 120,
+      "models": 21,
+      "note": "22 vehicles not covered; rm26_wbr missing meshes"
+    },
+    "final_dynamic": {
+      "manifest": {
+        "path": "D:\\lidar_work\\v361\\data\\final_dyn\\dataset_manifest.json",
+        "bytes": 275767,
+        "sha256": "0dfdd4b4a422b8b114f8dbd8c7d20d76c1774f86ec34bcb517e71e921553fd36"
+      },
+      "count_ok": 58,
+      "sequences": 58,
+      "duration_s": 25.0,
+      "note": "58/60 generated; two sequences failed physical QA and are not fabricated"
+    }
+  },
+  "acceptance": [
+    {
+      "metric": "ExactCount@1-8 (observable)",
+      "value": 0.9285714285714286,
+      "op": ">=",
+      "threshold": 0.9,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "200 scenes",
+      "note": "primary semantics: N_observable_gt"
+    },
+    {
+      "metric": "ExactCount@9-22 (observable)",
+      "value": 0.7666666666666667,
+      "op": ">=",
+      "threshold": 0.75,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "120 dense scenes (9-21; 22 not covered)",
+      "note": ""
+    },
+    {
+      "metric": "CountMAE@1-8 (observable)",
+      "value": 0.07142857142857142,
+      "op": "<=",
+      "threshold": 0.5,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "70 light scenes",
+      "note": ""
+    },
+    {
+      "metric": "CountMAE@9-22 (observable)",
+      "value": 0.2833333333333333,
+      "op": "<=",
+      "threshold": 1.5,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "120 dense scenes",
+      "note": ""
+    },
+    {
+      "metric": "Precision",
+      "value": 0.9939516129032258,
+      "op": ">=",
+      "threshold": 0.9,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "all detections",
+      "note": ""
+    },
+    {
+      "metric": "Recall@obs5",
+      "value": 0.9835411471321696,
+      "op": ">=",
+      "threshold": 0.9,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "observable GT",
+      "note": ""
+    },
+    {
+      "metric": "Dense Recall",
+      "value": 0.9774489076814659,
+      "op": ">=",
+      "threshold": 0.8,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "n>=12 observable GT",
+      "note": ""
+    },
+    {
+      "metric": "XY P95",
+      "value": 0.2375237226352522,
+      "op": "<=",
+      "threshold": 0.35,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "matched detections",
+      "note": ""
+    },
+    {
+      "metric": "XYZ P95",
+      "value": 0.253496562372318,
+      "op": "<=",
+      "threshold": 0.5,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "matched detections",
+      "note": ""
+    },
+    {
+      "metric": "Coverage",
+      "value": 0.9835411471321696,
+      "op": ">=",
+      "threshold": 0.85,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "observable GT",
+      "note": ""
+    },
+    {
+      "metric": "Empty-field FP/frame",
+      "value": 0.0,
+      "op": "<=",
+      "threshold": 0.1,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "10 empty scenes",
+      "note": ""
+    },
+    {
+      "metric": "Static perception P95 (ms)",
+      "value": 14.880100003210828,
+      "op": "<=",
+      "threshold": 100.0,
+      "status": "PASS",
+      "dataset": "final static",
+      "denominator": "M1+M2+M3 per window, cached B0",
+      "note": ""
+    },
+    {
+      "metric": "Dynamic IDSW/100 track-min",
+      "value": 11.478184092414097,
+      "op": "<=",
+      "threshold": 5.0,
+      "status": "FAIL",
+      "dataset": "final dynamic",
+      "denominator": "226.52 track-min",
+      "note": ""
+    },
+    {
+      "metric": "Dynamic IDF1",
+      "value": 0.9830221204965884,
+      "op": ">=",
+      "threshold": 0.8,
+      "status": "PASS",
+      "dataset": "final dynamic",
+      "denominator": "common 200 ms grid, pooled",
+      "note": ""
+    },
+    {
+      "metric": "Dynamic XYZ P95",
+      "value": 0.22040846273543044,
+      "op": "<=",
+      "threshold": 0.5,
+      "status": "PASS",
+      "dataset": "final dynamic",
+      "denominator": "matched confirmed tracks",
+      "note": ""
+    },
+    {
+      "metric": "Dynamic perception P95 (ms)",
+      "value": 14.40639497886877,
+      "op": "<=",
+      "threshold": 100.0,
+      "status": "PASS",
+      "dataset": "final dynamic",
+      "denominator": "M1+M2+M3 per window, cached B0",
+      "note": ""
+    },
+    {
+      "metric": "Static serial B0+perception P95 (ms)",
+      "value": 28.530860012688205,
+      "op": "<=",
+      "threshold": 100.0,
+      "status": "PASS",
+      "dataset": "final static sample",
+      "denominator": "60 windows",
+      "note": "same-process B0"
+    },
+    {
+      "metric": "Dynamic serial B0+perception P95 (ms)",
+      "value": 46.939120015304056,
+      "op": "<=",
+      "threshold": 100.0,
+      "status": "PASS",
+      "dataset": "final dynamic sample",
+      "denominator": "200 windows",
+      "note": "same-process B0"
+    },
+    {
+      "metric": "Runtime P95 <= S",
+      "value": 46.939120015304056,
+      "op": "<=",
+      "threshold": 50.0,
+      "status": "PASS",
+      "dataset": "replay",
+      "denominator": "one worker",
+      "note": "high-frequency gate"
+    },
+    {
+      "metric": "Effective update ratio",
+      "value": 0.99,
+      "op": ">=",
+      "threshold": 0.95,
+      "status": "PASS",
+      "dataset": "replay",
+      "denominator": "S=50 ms",
+      "note": ""
+    },
+    {
+      "metric": "Dropped-window ratio",
+      "value": 0.01,
+      "op": "<=",
+      "threshold": 0.01,
+      "status": "PASS",
+      "dataset": "replay",
+      "denominator": "one worker",
+      "note": ""
+    }
+  ],
+  "runtime": {
+    "static": {
+      "windows": 60,
+      "serial_total_p50_ms": 17.33865001006052,
+      "serial_total_p95_ms": 28.530860012688205,
+      "serial_total_p99_ms": 43.483808003365986,
+      "b0_ms_p95": 12.986244993226135,
+      "note": "12 final static scenes x 5 windows, warmed B0, same process"
+    },
+    "dynamic": {
+      "windows": 200,
+      "serial_total_p50_ms": 33.361099995090626,
+      "serial_total_p95_ms": 46.939120015304056,
+      "serial_total_p99_ms": 68.8405320086167,
+      "S_ms": 50,
+      "effective_update_hz": 19.8,
+      "nominal_update_hz": 20.0,
+      "scored_windows": 200,
+      "dropped_windows": 2,
+      "on_time_ratio": 0.99,
+      "max_backlog_ms": 13.023138046264648,
+      "end_to_publish_p95_ms": 46.939120015304056,
+      "meas_to_publish_p95_ms": 146.93912001530407,
+      "b0_cache_equal_all": true,
+      "note": "10 s wall-clock replay, dyn_final_0000, serial B0"
+    }
+  },
+  "videos": {
+    "7v7_dense_occlusion.mp4": {
+      "path": "D:\\lidar\\artifacts\\v361\\videos\\7v7_dense_occlusion.mp4",
+      "bytes": 14277299,
+      "sha256": "9a6abe038c5a28e42fb99ec7904378a654cbc9ec6429e806936377a413a4ef0f"
+    },
+    "7v7_mixed_main.mp4": {
+      "path": "D:\\lidar\\artifacts\\v361\\videos\\7v7_mixed_main.mp4",
+      "bytes": 20305214,
+      "sha256": "64ee3f50dea18c4b4510d51a300077dc06398500d7897e7c5c9dcf602de0a84d"
+    },
+    "7v7_stop_start.mp4": {
+      "path": "D:\\lidar\\artifacts\\v361\\videos\\7v7_stop_start.mp4",
+      "bytes": 9950666,
+      "sha256": "dcc5a7f25a6a662910476c514c4b46ecd586577a9512b673184d277ad2ea02f9"
+    },
+    "7v7_window_comparison.mp4": {
+      "path": "D:\\lidar\\artifacts\\v361\\videos\\7v7_window_comparison.mp4",
+      "bytes": 21480533,
+      "sha256": "03e47595342208a37609723ee4a2c74d448cb7606fc9f48547cb7874b136065f"
+    }
+  },
+  "report": {
+    "path": "D:\\lidar\\docs\\感知算法预研报告_V3.6.1.md",
+    "bytes": 35132,
+    "sha256": "463c1ad684e6613f28d3fd718fb4c6c9aefd7ba91b30815844bf4c83ccd67bc3"
+  },
+  "archive_root": "D:\\lidar_archive_v361",
+  "notes": [
+    "Static/dynamic use one online config and one step(); no scene-conditioned profile.",
+    "Static ExactCount/MAE primary denominator is N_observable_gt (raw returns >= 5); total-field diagnostics reported separately.",
+    "Final dynamic dataset has 58 sequences (target >=50, >=150 track-min checked in results).",
+    "All numbers are MuJoCo simulation, not real Avia/2027 field validation."
+  ]
+}
